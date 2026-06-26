@@ -318,7 +318,7 @@ st.pyplot(fig)
 
 st.info(
     f"Kombinasi adalah pasangan keterampilan utama dan sekunder yang "
-    f"dimiliki seorang pekerja. Kombinasi yang paling"
+    f"dimiliki seorang pekerja. Kombinasi yang paling "
     f"sering muncul adalah {top10.index[0]} ({top10.iloc[0]:,} "
     f"kemunculan). Selisih antar kombinasi tergolong kecil, sehingga "
     f"tidak ada satu kombinasi yang benar-benar mendominasi."
