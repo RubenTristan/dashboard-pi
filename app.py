@@ -238,10 +238,7 @@ chi2, p, dof = uji_chi_square(tab)
 st.info(
     f"Warna pada heatmap menunjukkan jumlah data tiap kombinasi. Semakin "
     f"gelap (merah) warnanya, semakin banyak datanya. Karena selisih "
-    f"antar kotak kecil, warnanya terlihat merata. Hasil uji chi-square "
-    f"menghasilkan p-value = {p}. Karena nilai p lebih besar dari 0,05, "
-    f"tidak terdapat keterkaitan yang signifikan antara posisi pekerjaan "
-    f"dan keterampilan utama pada dataset ini."
+    f"antar kotak kecil, warnanya terlihat merata. "
 )
 
 # 7b. HEATMAP POSISI dengan TINGKAT PENDIDIKAN
@@ -254,9 +251,7 @@ chi2, p, dof = uji_chi_square(tab)
 st.info(
     f"Heatmap ini menunjukkan bahwa setiap posisi pekerjaan dapat diisi "
     f"oleh berbagai tingkat pendidikan tanpa terikat pada satu jenjang "
-    f"tertentu. Hasil uji chi-square menghasilkan p-value = {p}, sehingga "
-    f"tidak terdapat keterkaitan yang signifikan antara posisi pekerjaan "
-    f"dan tingkat pendidikan. "
+    f"tertentu. "
 )
 
 # 7c. STACKED BAR POSISI dengan TINGKAT PENGALAMAN
@@ -292,10 +287,7 @@ st.pyplot(heatmap(
 chi2, p, dof = uji_chi_square(tab)
 st.info(
     f"Heatmap ini menunjukkan bahwa setiap keterampilan utama dibutuhkan "
-    f"pada semua tingkat pengalaman dengan proporsi yang seimbang. Hasil "
-    f"uji chi-square menghasilkan p-value = {p}, sehingga tidak terdapat "
-    f"keterkaitan yang signifikan antara keterampilan utama dan tingkat "
-    f"pengalaman pada dataset ini."
+    f"pada semua tingkat pengalaman dengan proporsi yang seimbang. "
 )
 
 # 8. TOP 10 KOMBINASI KETERAMPILAN
