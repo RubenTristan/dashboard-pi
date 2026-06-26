@@ -256,9 +256,7 @@ st.info(
     f"oleh berbagai tingkat pendidikan tanpa terikat pada satu jenjang "
     f"tertentu. Hasil uji chi-square menghasilkan p-value = {p}, sehingga "
     f"tidak terdapat keterkaitan yang signifikan antara posisi pekerjaan "
-    f"dan tingkat pendidikan. Temuan ini sejalan dengan studi Fuller dkk. "
-    f"(2022) yang menyatakan bahwa suatu pekerjaan pada dasarnya tidak "
-    f"mensyaratkan gelar tertentu."
+    f"dan tingkat pendidikan. "
 )
 
 # 7c. STACKED BAR POSISI dengan TINGKAT PENGALAMAN
