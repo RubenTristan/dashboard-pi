@@ -7,16 +7,14 @@ import warnings
 
 warnings.filterwarnings("ignore")
 
-# ============================================================
 # KONFIGURASI HALAMAN
-# ============================================================
 st.set_page_config(
     page_title="Dashboard Analisis Tenaga Kerja Teknologi",
     page_icon="bar_chart",
     layout="wide",
 )
 
-# Pengaturan tampilan visualisasi (sama seperti di Google Colab)
+# MENGATUR TAMPILAN VISUALISASI
 sns.set_style("whitegrid")
 plt.rcParams["figure.dpi"] = 100
 plt.rcParams["font.size"] = 10
@@ -24,10 +22,7 @@ plt.rcParams["font.size"] = 10
 KOLOM = ['job_title', 'employment_type', 'experience_level',
          'education_level', 'primary_skill', 'secondary_skill']
 
-
-# ============================================================
-# LOAD DAN BERSIHKAN DATA
-# ============================================================
+# LOAD DATA DAN BERSIHKAN DATA
 @st.cache_data
 def muat_data():
     df = pd.read_csv("tech_jobs_salaries.csv")
@@ -37,9 +32,7 @@ def muat_data():
 
 df = muat_data()
 
-# ============================================================
-# SIDEBAR (FITUR FILTER INTERAKTIF)
-# ============================================================
+# SIDEBAR
 st.sidebar.title("Filter Data")
 st.sidebar.write("Gunakan filter di bawah ini untuk menyaring data "
                  "yang ditampilkan pada seluruh grafik.")
@@ -81,10 +74,7 @@ if len(df_filter) == 0:
                "Silakan ubah pilihan filter di sidebar.")
     st.stop()
 
-
-# ============================================================
 # HELPER PLOT (mengikuti gaya grafik di Google Colab)
-# ============================================================
 def bar_horizontal(seri, judul, xlabel, ylabel, padding=0):
     fig, ax = plt.subplots(figsize=(10, 6))
     seri.sort_values().plot(kind="barh", ax=ax, color="#1f77b4")
@@ -148,21 +138,17 @@ def uji_chi_square(tab):
     return round(chi2, 2), round(p, 4), dof
 
 
-# ============================================================
-# JUDUL UTAMA
-# ============================================================
+# JUDUL 
 st.title("Dashboard Analisis Tenaga Kerja Teknologi")
 st.write(
     "Dashboard ini menampilkan hasil analisis dan visualisasi data "
     "tenaga kerja di bidang teknologi. Seluruh perhitungan menggunakan "
-    "data yang sudah dibersihkan (menghapus data duplikat). Gunakan "
+    "data yang sudah dibersihkan. Gunakan "
     "filter pada sidebar untuk menyaring data secara interaktif."
 )
 st.markdown("---")
 
-# ============================================================
 # 1. DISTRIBUSI POSISI PEKERJAAN
-# ============================================================
 st.header("1. Distribusi Judul Pekerjaan")
 seri = df_filter["job_title"].value_counts()
 st.pyplot(bar_horizontal(seri, "Distribusi Judul Pekerjaan",
@@ -174,9 +160,7 @@ st.info(
     f"data). Sebaran antar posisi terlihat relatif merata."
 )
 
-# ============================================================
-# 2. DISTRIBUSI JENIS PEKERJAAN (PIE CHART)
-# ============================================================
+# 2. DISTRIBUSI JENIS PEKERJAAN
 st.header("2. Distribusi Jenis Pekerjaan")
 seri = df_filter["employment_type"].value_counts()
 st.pyplot(pie_chart(seri, "Distribusi Jenis Pekerjaan"))
@@ -186,9 +170,7 @@ st.info(
     "terlihat relatif seimbang."
 )
 
-# ============================================================
-# 3. DISTRIBUSI TINGKAT PENGALAMAN (BAR VERTIKAL)
-# ============================================================
+# 3. DISTRIBUSI TINGKAT PENGALAMAN
 st.header("3. Distribusi Tingkat Pengalaman")
 seri = df_filter["experience_level"].value_counts()
 st.pyplot(bar_vertical(seri, "Distribusi Tingkat Pengalaman",
@@ -199,9 +181,7 @@ st.info(
     "pengalaman terlihat relatif seimbang."
 )
 
-# ============================================================
-# 4. DISTRIBUSI TINGKAT PENDIDIKAN (BAR VERTIKAL)
-# ============================================================
+# 4. DISTRIBUSI TINGKAT PENDIDIKAN
 st.header("4. Distribusi Tingkat Pendidikan")
 seri = df_filter["education_level"].value_counts()
 st.pyplot(bar_vertical(seri, "Distribusi Tingkat Pendidikan",
@@ -214,9 +194,7 @@ st.info(
     "berbagai jalur pembelajaran."
 )
 
-# ============================================================
 # 5. DISTRIBUSI KETERAMPILAN UTAMA
-# ============================================================
 st.header("5. Distribusi Keterampilan Utama")
 seri = df_filter["primary_skill"].value_counts()
 st.pyplot(bar_horizontal(seri, "Distribusi Keterampilan Utama",
@@ -228,9 +206,7 @@ st.info(
     f"({seri.min():,} data)."
 )
 
-# ============================================================
 # 6. DISTRIBUSI KETERAMPILAN SEKUNDER
-# ============================================================
 st.header("6. Distribusi Keterampilan Sekunder")
 seri = df_filter["secondary_skill"].value_counts()
 st.pyplot(bar_horizontal(seri, "Distribusi Keterampilan Sekunder",
@@ -252,9 +228,7 @@ st.write(
     "statistik."
 )
 
-# ============================================================
-# 7a. HEATMAP POSISI vs KETERAMPILAN UTAMA (tanpa angka)
-# ============================================================
+# 7a. HEATMAP POSISI dengan KETERAMPILAN UTAMA
 st.subheader("7a. Posisi Pekerjaan dengan Keterampilan Utama")
 tab = pd.crosstab(df_filter["job_title"], df_filter["primary_skill"])
 st.pyplot(heatmap(
@@ -270,9 +244,7 @@ st.info(
     f"dan keterampilan utama pada dataset ini."
 )
 
-# ============================================================
-# 7b. HEATMAP POSISI vs TINGKAT PENDIDIKAN (dengan angka)
-# ============================================================
+# 7b. HEATMAP POSISI dengan TINGKAT PENDIDIKAN
 st.subheader("7b. Posisi Pekerjaan dengan Tingkat Pendidikan")
 tab = pd.crosstab(df_filter["job_title"], df_filter["education_level"])
 st.pyplot(heatmap(
@@ -289,9 +261,7 @@ st.info(
     f"mensyaratkan gelar tertentu."
 )
 
-# ============================================================
-# 7c. STACKED BAR POSISI vs TINGKAT PENGALAMAN
-# ============================================================
+# 7c. STACKED BAR POSISI dengan TINGKAT PENGALAMAN
 st.subheader("7c. Posisi Pekerjaan dengan Tingkat Pengalaman")
 tab = pd.crosstab(df_filter["job_title"], df_filter["experience_level"])
 st.pyplot(stacked_horizontal(
@@ -303,9 +273,7 @@ st.info(
     "di semua posisi."
 )
 
-# ============================================================
-# 7d. STACKED BAR POSISI vs JENIS PEKERJAAN
-# ============================================================
+# 7d. STACKED BAR POSISI dengan JENIS PEKERJAAN
 st.subheader("7d. Posisi Pekerjaan dengan Jenis Pekerjaan")
 tab = pd.crosstab(df_filter["job_title"], df_filter["employment_type"])
 st.pyplot(stacked_horizontal(
@@ -317,9 +285,7 @@ st.info(
     "komposisi jenis pekerjaan yang relatif seimbang."
 )
 
-# ============================================================
-# 7e. HEATMAP KETERAMPILAN UTAMA vs TINGKAT PENGALAMAN (dengan angka)
-# ============================================================
+# 7e. HEATMAP KETERAMPILAN UTAMA dengan TINGKAT PENGALAMAN
 st.subheader("7e. Keterampilan Utama dengan Tingkat Pengalaman")
 tab = pd.crosstab(df_filter["primary_skill"], df_filter["experience_level"])
 st.pyplot(heatmap(
@@ -334,9 +300,7 @@ st.info(
     f"pengalaman pada dataset ini."
 )
 
-# ============================================================
 # 8. TOP 10 KOMBINASI KETERAMPILAN
-# ============================================================
 st.markdown("---")
 st.header("8. Top 10 Kombinasi Keterampilan")
 kombinasi = (df_filter["primary_skill"] + " + " + df_filter["secondary_skill"])
@@ -359,14 +323,4 @@ st.info(
     f"sering muncul adalah {top10.index[0]} ({top10.iloc[0]:,} "
     f"kemunculan). Selisih antar kombinasi tergolong kecil, sehingga "
     f"tidak ada satu kombinasi yang benar-benar mendominasi."
-)
-
-# ============================================================
-# FOOTER
-# ============================================================
-st.markdown("---")
-st.caption(
-    "Dashboard Analisis Tenaga Kerja Teknologi | Dibuat menggunakan "
-    "Streamlit | Data menggunakan dataset yang sudah dibersihkan "
-    f"({len(df):,} baris)"
 )
